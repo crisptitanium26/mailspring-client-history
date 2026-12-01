@@ -1,0 +1,71 @@
+.crisp-history {
+  padding: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  h3 { margin: 0 0 8px; font-size: 15px; }
+  button { color: inherit; background: transparent; padding: 5px 7px; border: 1px solid currentColor; border-radius: 4px; cursor: pointer; }
+  button[aria-pressed="true"] { font-weight: bold; }
+  button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  .ch-tools { display: flex; flex-wrap: wrap; gap: 5px; }
+  ol { padding: 0; margin: 8px 0; list-style: none; max-height: 53vh; overflow-y: auto; }
+  .ch-row { display: grid; width: 100%; gap: 3px; text-align: left; border: 0; border-bottom: 1px solid rgba(127,127,127,.35); padding: 8px 4px; }
+  .ch-row:hover { background: rgba(127,127,127,.15); }
+  small, .ch-files { font-size: 11px; }
+  .ch-preview { display: grid; gap: 5px; margin-top: 8px; }
+  .ch-preview-text { white-space: pre-wrap; max-height: 24vh; overflow: auto; user-select: text; }
+}
+
+// The contact card's promotion is the sibling containing its text and button.
+.column-MessageListSidebar .sidebar-contact-card:has(> .crisp-history)
+  > div:has(> .participant-profile) > div:has(> p + .btn) {
+  display: none;
+}
+
+.column-MessageListSidebar .sidebar-contact-card > .crisp-history {
+  order: -1;
+}
+
+.crisp-history {
+  .ch-row { gap: 2px; padding: 6px 4px; }
+  .ch-row-meta { display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 11px; }
+  .ch-row-meta strong, .ch-subject { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ch-row-meta time { flex-shrink: 0; white-space: nowrap; }
+  .ch-subject { display: block; }
+}
+
+.crisp-history .ch-row.ch-outgoing {
+  background-color: rgba(105, 169, 235, .15);
+  box-shadow: inset 3px 0 #69a9eb;
+  padding-left: 9px;
+  border-radius: 0;
+}
+.crisp-history .ch-row.ch-outgoing:hover {
+  background-color: rgba(105, 169, 235, .23);
+}
+.crisp-history .ch-row[aria-pressed="true"] {
+  outline: 1px solid #69a9eb;
+  outline-offset: -1px;
+}
+.crisp-history-drop-target {
+  outline: 2px solid #69a9eb;
+  outline-offset: -2px;
+}
+.crisp-history .ch-preview {
+  position: fixed;
+  z-index: 20;
+  top: 16vh;
+  right: 320px;
+  width: 440px;
+  max-width: 62vw;
+  max-height: 70vh;
+  overflow: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 14px;
+  background: #25282d;
+  color: #eef0f3;
+  border: 1px solid #5b626c;
+  border-radius: 8px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, .45);
+}
+.crisp-history .ch-preview-text { max-height: 48vh; }
