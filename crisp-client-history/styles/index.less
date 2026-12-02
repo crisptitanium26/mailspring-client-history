@@ -69,3 +69,78 @@
   box-shadow: 0 8px 26px rgba(0, 0, 0, .45);
 }
 .crisp-history .ch-preview-text { max-height: 48vh; }
+
+.crisp-history .ch-row.ch-reading,
+.crisp-history .ch-row.ch-reading:hover {
+  background-color: rgba(42, 114, 195, .36);
+  outline: 1px solid #74b5ff;
+  outline-offset: -1px;
+}
+.crisp-history .ch-row.ch-reading .ch-subject {
+  font-weight: bold;
+}
+
+.crisp-history .ch-reading-label {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 0 3px;
+  background: #74b5ff;
+  color: #142438;
+  font-size: 10px;
+}
+
+// Match the Reading reference in the sidebar when a thread is focused.
+body:has(.crisp-history) .column-ThreadList .thread-list .list-item.focused {
+  background: #244b74 !important;
+  color: #f0f6ff !important;
+  box-shadow: inset 0 0 0 1px #74b5ff;
+}
+body:has(.crisp-history) .column-ThreadList .thread-list .list-item.focused:hover .list-column-HoverActions .inner {
+  background: linear-gradient(to right, rgba(36, 75, 116, 0), #244b74 50%) !important;
+}
+
+.column-ThreadList:has(.ch-folder-messages) .thread-list {
+  display: none !important;
+}
+.ch-folder-switch { order: -10; min-width: 0; width: 100%; }
+.ch-folder-messages { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+.ch-folder-controls { display: flex; gap: 6px; padding: 6px 8px; }
+.ch-folder-switch button { background: transparent; color: inherit; border: 1px solid currentColor; cursor: pointer; }
+.ch-folder-controls button { padding: 3px 8px; }
+.ch-folder-controls button[aria-pressed="true"] { font-weight: bold; }
+.ch-folder-list { min-height: 0; overflow: auto; flex: 1; }
+.ch-folder-list p { padding: 0 8px; }
+.ch-folder-list .ch-folder-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid rgba(127, 127, 127, .22);
+  text-align: left;
+  padding: 5px 8px;
+}
+.ch-folder-row:hover { background: rgba(127, 127, 127, .15); }
+.ch-folder-list .ch-folder-row[aria-current="true"] {
+  background: #244b74;
+  color: #f0f6ff;
+  box-shadow: inset 0 0 0 1px #74b5ff;
+}
+.ch-folder-sender, .ch-folder-subject { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ch-folder-sender { flex: 0 1 32%; }
+.ch-folder-subject { flex: 1 1 45%; }
+.ch-folder-row time { flex: 0 0 auto; font-size: 11px; }
+.crisp-history .ch-outside { color: inherit; opacity: .8; }
+
+/* Client folder readable colors */
+.ch-folder-switch {
+  background-color: #222222;
+  color: #e4e7eb;
+}
+.ch-folder-switch button {
+  color: #e4e7eb;
+}
+.ch-folder-list .ch-folder-row[aria-current="true"] {
+  color: #f0f6ff;
+}

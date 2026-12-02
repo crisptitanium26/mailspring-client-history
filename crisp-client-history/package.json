@@ -1,10 +1,11 @@
 {
   "name": "crisp-client-history",
   "displayName": "Client History",
-  "version": "0.2.1",
+  "version": "0.3.1",
   "description": "Individual messages and attachments for the selected contact.",
   "main": "main.js",
+  "syncInit": true,
   "engines": { "mailspring": "1.26.2" },
-  "windowTypes": { "default": true },
+  "windowTypes": { "default": true, "thread-popout": true },
   "license": "GPL-3.0-only"
 }

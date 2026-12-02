@@ -12,6 +12,13 @@ const HISTORY_SQL = `SELECT m.id, m.date, m.data
   ORDER BY m.date DESC, m.id DESC
   LIMIT ? OFFSET ?`;
 
+const FOLDER_MESSAGES_SQL = `SELECT m.id, m.date, m.data
+  FROM Message AS m
+  WHERE m.accountId = ? AND m.draft = 0
+    AND EXISTS (SELECT 1 FROM json_each(m.data, '$.folders') AS f WHERE f.key = ?)
+  ORDER BY m.date DESC, m.id DESC
+  LIMIT ?`;
+
 function email(address) {
   return String(address || '').trim().toLowerCase();
 }
@@ -28,4 +35,4 @@ function folderStatus(message, folder, categoryForId) {
   return names.length ? `Elsewhere · ${names.join(', ')}` : 'Elsewhere';
 }
 
-module.exports = { HISTORY_SQL, PAGE_SIZE, email, files, folderStatus };
+module.exports = { FOLDER_MESSAGES_SQL, HISTORY_SQL, PAGE_SIZE, email, files, folderStatus };
